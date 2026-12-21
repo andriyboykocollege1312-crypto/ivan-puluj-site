@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Відкриття та винаходи — Іван Пулюй</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+      <header class="site-header">
+    <a class="logo" href="index.html">Іван Пулюй</a>
+    <nav aria-label="Основне меню">
+      <a href="index.html">Головна</a>
+      <a href="life.html">Особисте життя</a>
+      <a href="discoveries.html" aria-current="page">Про відкриття</a>
+      <a href="test.html">Тест</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Великий вступний банер -->
+    <section class="page-hero">
+      <div class="page-hero-text">
+        <p class="years">Наукова та інженерна спадщина</p>
+        <h1>Відкриття та <span class="name-mark">винаходи</span></h1>
+        <p class="lead">
+          Від лампи Пулюя й дослідження рентгенівських променів до інженерних проєктів у Європі.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="index.html">← На головну</a>
+          <a class="button button-secondary" href="#featured">До блоків</a>
+        </div>
+      </div>
+
+      <figure class="portrait page-portrait">
+        <!-- Сюди вставиш портрет Івана Пулюя -->
+        <img src="https://static.ukrinform.com/photos/2020_01/1580476666-756.jpg" alt="Портрет Івана Пулюя">
+        <figcaption>Іван Пулюй</figcaption>
+        <span class="sticker s1" aria-hidden="true">Х-промені ⚡</span>
+      </figure>
+    </section>
+
+    <!-- 4. Горизонтальна хронологія -->
+    <section class="timeline-section" aria-labelledby="timeline-title">
+      <div class="section-head">
+        <h2 id="timeline-title">Хронологія</h2>
+        <span class="badge">Гортай вбік →</span>
+      </div>
+
+      <div class="timeline-track">
+        <article class="timeline-card">
+          <span class="timeline-year">1870-ті</span>
+          <h3>Механічний еквівалент теплоти</h3>
+          <p>Срібна медаль на Всесвітній виставці в Парижі (1878).</p>
+         </article>
+         <article class="timeline-card">
+          <span class="timeline-year">1881</span>
+          <h3>Лампа Пулюя</h3>
+          <p>Срібна медаль на міжнародній електротехнічній виставці в Парижі.</p>
+        </article>
+        <article class="timeline-card">
+          <span class="timeline-year">1884</span>
+          <h3>Холодне світіння</h3>
+          <p>Визнання на промисловій виставці в місті Штайр.</p>
+        </article>
+        <article class="timeline-card">
+          <span class="timeline-year">1890-ті</span>
+          <h3>Електрифікація Праги</h3>
+          <p>Електростанції на змінному струмі та розвиток трамваю.</p>
+        </article>
+        <article class="timeline-card">
+          <span class="timeline-year">1896</span>
+          <h3>Рентгенівські промені</h3>
+          <p>Ґрунтовні дослідження та високоякісні знімки.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2 великі центральні блоки -->
+    <section id="featured" class="inventions-section" aria-labelledby="featured-title">
+      <h2 id="featured-title">Головні наукові прориви</h2>
+     <!-- Блок 1 -->
+      <article class="invention-card featured-card">
+        <div class="invention-media">
+          <img src="https://static.ukrinform.com/photos/2020_02/1580571310-740.jpg" alt="Лампа Пулюя (1881)">
+        </div>
+        <div class="invention-body">
+          <span class="tag tag-main">Винахід · 1881</span>
+          <h3>1. Лампа Пулюя</h3>
+          <p>
+            Іван Пулюй створив спеціальну газорозрядну трубку, яка згодом стала відомою як «лампа Пулюя». Вона дозволяла досліджувати катодні промені та стала ефективним джерелом Х-променів. Її конструкція забезпечувала отримання чітких рентгенівських зображень.
+          </p>
+          <div class="modern-impact">
+            <h4>Значення для сучасного світу</h4>
+            <p>Заклала інженерні підходи для газорозрядних джерел світла, вакуумної електроніки та лабораторних установок.</p>
+          </div>
+
+          <div class="card-footer-action">
+            <a class="button button-small" href="index.html">← На головну</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Цікавий факт -->
+      <aside class="fact-box" aria-label="Цікавий факт">
+        <span class="fact-label">Цікавий факт</span>
+        <p>У 1881 році Пулюй представив свою розробку на міжнародній електротехнічній виставці в Парижі, де отримав срібну медаль.</p>
+      </aside>
+
+      <!-- Блок 2 -->
+      <article class="invention-card featured-card">
+        <div class="invention-media">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBj5toBcD7wcMukacDGZNahfkPjvvHWQu3bVkUOwoxbzIkhgaObvG0Gat-&s=10" alt="Дослідження рентгенівських променів (1896)">
+        </div>
+        <div class="invention-body">
+          <span class="tag tag-main">Дослідження · 1896</span>
+          <h3>2. Дослідження рентгенівських променів</h3>
+          <p>
+            Після відкриття Х-променів Вільгельмом Рентгеном Пулюй одним із перших розпочав їх ґрунтовне дослідження. За допомогою власної трубки він отримував високоякісні знімки людського тіла, досліджував властивості випромінювання та його здатність проходити крізь різні матеріали.
+          </p>
+          <div class="modern-impact">
+            <h4>Значення для сучасного світу</h4>
+            <p>Сьогодні ці фізичні принципи використовуються в медицині, зокрема під час рентгенографії.</p>
+          </div>
+          <div class="card-footer-action">
+            <a class="button button-small" href="index.html">← На головну</a>
+          </div>
+        </div>
+        </article>
+
+        <!-- Цікавий факт -->
+      <aside class="fact-box" aria-label="Цікавий факт">
+        <span class="fact-label">Цікавий факт</span>
+        <p>Серед відомих знімків Пулюя — рентгенограма руки його доньки, під якою знаходилася металева шпилька. На фотографії можна було побачити і кістки, і сторонній предмет!</p>
+      </aside>
+    </section>
+
+    <!-- Компактна сітка 2 стовпчики для решти 6 блоків -->
+    <section class="inventions-section" aria-labelledby="more-title">
+      <h2 id="more-title">Інші розробки, напрями та інженерний внесок</h2>
+     <div class="inventions-grid"></div>
+
+     <!-- Блок 3 -->
+        <article class="invention-card compact-card">
+          <div class="invention-media">
+            <img src="https://static.ukrinform.com/photos/2020_02/1580571999-717.png" alt="Прилад для вимірювання механічного еквівалента теплоти (1870-ті)">
+          </div>
+          <div class="invention-body">
+            <span class="tag">Винахід · 1870-ті</span>
+            <h3>3. Прилад для вимірювання механічного еквівалента теплоти</h3>
+            <p>
+              Пулюй сконструював спеціальний фізичний прилад, який дозволяв експериментально досліджувати зв'язок між механічною роботою та тепловою енергією. Такі дослідження допомагали зрозуміти, як одна форма енергії перетворюється на іншу.
+            </p>
+            <div class="modern-impact">
+              <h4>Значення для сучасного світу</h4>
+              <p>Цей напрям фізики й сьогодні має велике значення для роботи двигунів, електростанцій та інших енергетичних систем.</p>
+            </div>
+            <div class="mini-fact">
+              <strong>Цікавий факт:</strong> У 1878 році за цей прилад Пулюй отримав срібну медаль на Всесвітній виставці в Парижі.
+            </div>
+            <div class="card-footer-action">
+              <a class="button button-small" href="index.html">← На головну</a>
+            </div>
+          </div>
+        </article>
+        
+        <!-- Блок 4 -->
+        <article class="invention-card compact-card">
+          <div class="invention-media">
+            <img src="project_images/телеприлад.jpg" alt="Дистанційний телетермометр Івана Пулюя"  > 
+          </div>
+          <div class="invention-body">
+            <span class="tag">Розробка</span>
+            <h3>4. Дистанційний телетермометр</h3>
+            <p>
+              Однією з інженерних розробок Пулюя став електричний телетермометр — прилад, призначений для вимірювання температури на відстані. Він дозволяв отримувати температурні показники у важкодоступних місцях, не перебуваючи безпосередньо біля об'єкта вимірювання.
+            </p>
+            <div class="modern-impact">
+              <h4>Значення для сучасного світу</h4>
+              <p>Дистанційне зчитування температури зараз використовується в промисловості, моніторингу та автоматиці.</p>
+            </div>
+            <div class="mini-fact">
+              <strong>Цікавий факт:</strong> Подібний принцип дистанційного вимірювання температури особливо корисний у шахтах, свердловинах та інших місцях, де безпосередній доступ до об'єкта може бути складним.
+            </div>
+            <div class="card-footer-action">
+              <a class="button button-small" href="index.html">← На головну</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Блок 5 -->
+        <article class="invention-card compact-card">
+          <div class="invention-media">
+           <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4BwXj0am1n15Vq6Dk1oeCrC7wekVA2AC4_ljUEd2tPeQM-znh4jiskFI&s=10" alt="Розвиток телефонного зв'язку та електричного захисту">
+          </div>
+          <div class="invention-body">
+            <span class="tag">Патенти</span>
+            <h3>5. Розвиток телефонного зв'язку та електричного захисту</h3>
+            <p>
+              Пулюй працював над удосконаленням телефонного обладнання. Він створив телефонний сигнальний апарат і запатентував конструкцію телефонної станції, яка захищала обладнання та людей від небезпечного впливу сильних електричних струмів.
+            </p>
+            <div class="modern-impact">
+              <h4>Значення для сучасного світу</h4>
+              <p>Його розробки були важливими для розвитку безпечнішого телефонного зв'язку наприкінці XIX століття та принципів захисту мереж.</p>
+            </div>
+            <div class="mini-fact">
+              <strong>Цікавий факт:</strong> Винаходи Пулюя в галузі телефонії та електротехніки отримували патентний захист у кількох європейських країнах.
+            </div>
+            <div class="card-footer-action">
+              <a class="button button-small" href="index.html">← На головну</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Блок 6 -->
+        <article class="invention-card compact-card">
+          <div class="invention-media">
+            <img src="project_images/електрифікація.jpg" alt="Електрифікація Праги (1890-ті)" >
+          </div>
+          <div class="invention-body">
+            <span class="tag">Інженерний внесок</span>
+            <h3>6. Електрифікація Праги</h3>
+            <p>
+              Іван Пулюй був не лише винахідником, а й талановитим інженером. У 1890-х роках він керував проєктуванням і будівництвом кількох електростанцій на змінному струмі в Чехії. Також долучився до розвитку електричного трамвайного сполучення Праги.
+            </p>
+            <div class="modern-impact">
+              <h4>Значення для сучасного світу</h4>
+              <p>Його робота допомагала перетворювати електроенергію на практичну основу життя сучасного міста.</p>
+            </div>
+            <div class="mini-fact">
+              <strong>Цікавий факт:</strong> Пулюй був настільки авторитетним фахівцем з електротехніки, що його залучали як експерта до складних інженерних проєктів у Чехії.
+            </div>
+            <div class="card-footer-action">
+              <a class="button button-small" href="index.html">← На головну</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Блок 7 -->
+        <article class="invention-card compact-card">
+          <div class="invention-media">
+            <img src="project_images/покращення_ламп.jpg" alt="Удосконалення електричного освітлення" > 
+          </div>
+          <div class="invention-body">
+            <span class="tag">Розробка</span>
+            <h3>7. Удосконалення електричного освітлення</h3>
+            <p>
+              Пулюй досліджував способи вдосконалення ламп розжарювання та розробив метод обробки вуглецевих волокон для виготовлення їхніх ниток. Це дозволяло покращувати характеристики освітлювальних ламп. Він також отримав патент на свою конструкцію та працював у галузі виробництва освітлювального обладнання.
+            </p>
+            <div class="modern-impact">
+              <h4>Значення для сучасного світу</h4>
+              <p>Досвід підбору матеріалів і конструкції ниток розжарювання вплинув на розвиток промислового освітлення.</p>
+            </div>
+            <div class="mini-fact">
+              <strong>Цікавий факт:</strong> Пулюй працював директором фабрики освітлювальних ламп у місті Штайр в Австрії, поєднуючи наукові дослідження з промисловим виробництвом.
+            </div>
+            <div class="card-footer-action">
+              <a class="button button-small" href="index.html">← На головну</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Блок 8 -->
+        <article class="invention-card compact-card">
+          <div class="invention-media">
+            <img src="https://dpairgas.com.ua/wp-content/uploads/2013/08/%D0%B8%D0%BD%D0%B5%D1%80%D1%82%D0%BD%D1%8B%D0%B5-%D0%B3%D0%B0%D0%B7%D1%8B.jpg" alt="Дослідження холодного світіння газів">
+          </div>
+          <div class="invention-body">
+            <span class="tag">Науковий напрям</span>
+            <h3>8. Дослідження холодного світіння</h3>
+            <p>
+              Пулюй досліджував явище холодного світіння газів — випромінювання світла без звичайного нагрівання тіла до високої температури. Його експерименти сприяли розвитку знань про електричні розряди в газах та явища світіння.
+            </p>
+            <div class="modern-impact">
+              <h4>Значення для сучасного світу</h4>
+              <p>Цей напрям досліджень пов'язаний із принципами роботи газорозрядних ламп.</p>
+            </div>
+            <div class="mini-fact">
+              <strong>Цікавий факт:</strong> У 1884 році дослідження Пулюя в галузі холодного світіння отримали визнання на промисловій виставці в австрійському місті Штайр.
+            </div>
+            <div class="card-footer-action">
+              <a class="button button-small" href="index.html">← На головну</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Навчальний проєкт з хімії</p>
+    <nav aria-label="Меню внизу сторінки">
+      <a href="index.html">Головна</a>
+      <a href="life.html">Особисте життя</a>
+      <a href="discoveries.html">Про відкриття</a>
+      <a href="test.html">Тест</a>
+    </nav>
+  </footer>
+   
+
+
+          
+
+
+
+
+
+    
+     
+
+
+
+       
+       
+
+
+
+     
+
+
+
+
+
+
+
+
+    
+</body>
+</html>

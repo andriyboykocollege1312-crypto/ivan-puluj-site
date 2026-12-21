@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест: Що ти знаєш про Івана Пулюя?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">ІВАН ПУЛЮЙ</a>
+      <nav class="main-nav">
+        <a href="index.html">Головна</a>
+        <a href="discoveries.html">Відкриття</a>
+        <a href="life.html">Особисте життя</a>
+        <a href="quiz.html" class="active">Тест</a>
+      </nav>
+    </div>
+  </header>
+     <main class="container">
+    <!-- Банер сторінки -->
+    <section class="page-hero">
+      <div class="page-hero-text">
+        <span class="tag tag-yellow">Інтерактив · 12 питань</span>
+        <h1>
+          Що ти знаєш про
+          <span class="hero-sticker">Івана Пулюя?</span>
+        </h1>
+        <p>Обирай відповіді в кожній картці, лови анімації блискавки або хрестика, а в кінці тисни «Завершити тест», щоб відкрити свою ачівку.</p>
+        <div class="hero-actions">
+          <a href="index.html" class="pill-btn pill-red">← На головну</a>
+          <a href="#quiz-list" class="pill-btn pill-yellow">До питань ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Живий лічильник прогресу -->
+    <section class="quiz-hud">
+      <div class="hud-item">
+        <span>Відповідей:</span>
+        <strong id="answered-count">0 / 12</strong>
+      </div>
+      <div class="hud-item">
+        <span>Поточний рахунок:</span>
+        <strong id="live-score">0</strong>
+      </div>
+      <div class="progress-track">
+        <div id="quiz-progress-bar" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Усі 12 запитань у картках (рендерить JS) -->
+    <section id="quiz-list" class="quiz-list"></section>
+
+    <!-- Кнопка завершення тесту -->
+    <div class="finish-wrap">
+      <button id="finish-btn" class="pill-btn pill-red finish-btn" disabled>
+        Завершити тест (0 / 12)
+      </button>
+      <p id="finish-hint" class="finish-hint">Дай відповідь на всі 12 запитань, щоб відкрити фінальну ачівку.</p>
+    </div>
+
+    <!-- Фінальна ачівка -->
+    <section id="result-box" class="result-box hidden">
+      <div id="achievement-card" class="achievement-card">
+        <div id="achievement-icon" class="achievement-icon">⚡</div>
+        <span id="achievement-tier" class="tag">Титул</span>
+        <h2 id="achievement-title">Назва ачівки</h2>
+        <p id="result-score" class="result-score">0 / 12 правильних відповідей</p>
+        <p id="achievement-desc" class="achievement-desc">Опис</p>
+      </div>
+
+      <div class="result-actions">
+        <button id="restart-btn" class="pill-btn pill-yellow">↺ Пройти ще раз</button>
+        <a href="index.html" class="pill-btn pill-red">На головну</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Навчальний вебпроєкт про Івана Пулюя · 2026</p>
+    </div>
+  </footer>
+
+  <script>
+    const questions = [
+      // 🟢 Легкий рівень (1–4)
+      {
+        level: "🟢 Легкий рівень",
+        question: "1. У якому місті після одруження оселилася родина Івана Пулюя?",
+        options: ["У Львові", "У Празі", "У Берліні", "У Тернополі"],
+        correct: 1,
+        explanation: "Після одруження родина Пулюїв оселилася в Празі."
+      },
+      {
+        level: "🟢 Легкий рівень",
+        question: "2. Скільки всього дітей було в родині Пулюїв, які дожили до дорослого віку?",
+        options: ["Троє", "П'ятеро", "Шестеро", "Дев'ятеро"],
+        correct: 2,
+        explanation: "До дорослого віку дожили шестеро дітей (троє доньок і троє синів)."
+      },
+      {
+        level: "🟢 Легкий рівень",
+        question: "3. Якою мовою діти Пулюїв розмовляли з батьком у родині?",
+        options: ["Німецькою", "Чеською", "Французькою", "Українською"],
+        correct: 3,
+        explanation: "З батьком діти розмовляли українською, а з матір'ю — німецькою."
+      },
+      {
+        level: "🟢 Легкий рівень",
+        question: "4. Яке студентське товариство Пулюй заснував ще студентом разом із братами Барвінськими?",
+        options: ["«Просвіта»", "«Громада»", "«Пласт»", "«Сокіл»"],
+        correct: 1,
+        explanation: "Разом із братами Барвінськими він заснував товариство «Громада»."
+      },
+
+      // 🟡 Середній рівень (5–8)
+      {
+        level: "🟡 Середній рівень",
+        question: "5. Яку професію здобула донька Івана Пулюя Наталія?",
+        options: ["Лікарки", "Вчительки", "Піаністки", "Архітекторки"],
+        correct: 2,
+        explanation: "Наталія стала піаністкою й згодом одружилася з композитором Василем Барвінським."
+      },
+      {
+        level: "🟡 Середній рівень",
+        question: "6. Приблизно скількома мовами, за біографічними матеріалами, володів Іван Пулюй?",
+        options: ["5 мовами", "10 мовами", "15 мовами", "25 мовами"],
+        correct: 2,
+        explanation: "За біографічними матеріалами, Пулюй знав приблизно 15 мов."
+      },
+      {
+        level: "🟡 Середній рівень",
+        question: "7. Кому Пулюй допомагав матеріально та порадами щодо видання творів після смерті Пантелеймона Куліша?",
+        options: ["Олександрі Куліш (Ганні Барвінок)", "Софії Русовій", "Ользі Кобилянській", "Марко Вовчок"],
+        correct: 0,
+        explanation: "Він підтримував його вдову — письменницю Олександру Куліш (Ганну Барвінок)."
+      },
+      {
+        level: "🟡 Середній рівень",
+        question: "8. Скільки кілометрів щодня долав пішки школяр Пулюй, щоб дістатися Тернопільської гімназії?",
+        options: ["Близько 1 км", "Понад 5 км", "Рівно 10 км", "Понад 15 км"],
+        correct: 1,
+        explanation: "Щодня він долав пішки понад п'ять кілометрів."
+      },
+
+      // 🔴 Важкий рівень (9–12)
+      {
+        level: "🔴 Важкий рівень",
+        question: "9. Які три «міністерські» обов'язки Пулюй жартома приписував собі у власній родині?",
+        options: [
+          "Оборони, культури і юстиції",
+          "Освіти, фінансів і внутрішніх справ",
+          "Науки, спорту і закордонних справ",
+          "Праці, охорони здоров'я і зв'язку"
+        ],
+        correct: 1,
+        explanation: "Він жартома називав себе міністром освіти, фінансів і внутрішніх справ."
+      },
+      {
+        level: "🔴 Важкий рівень",
+        question: "10. До якого військового формування у 17-річному віці добровільно приєднався старший син Олександр?",
+        options: ["Армії УНР", "Карпатської Січі", "Українських січових стрільців", "Легіону УСС-2"],
+        correct: 2,
+        explanation: "Олександр у 17 років добровільно приєднався до Українських січових стрільців."
+      },
+      {
+        level: "🔴 Важкий рівень",
+        question: "11. Який напис був на срібному лавровому вінку, який Пулюй надіслав на могилу Пантелеймона Куліша?",
+        options: [
+          "«Великому синові України від вдячних нащадків»",
+          "«Пам'яти не забутого друга Куліша. Пулюй 1899»",
+          "«Світлій пам'яті вчителя і друга. 1898»",
+          "«На вічну згадку про спільну працю»"
+        ],
+        correct: 1,
+        explanation: "На вінку був напис: «Пам'яти не забутого друга Куліша. Пулюй 1899»."
+      },
+      {
+        level: "🔴 Важкий рівень",
+        question: "12. Як називалася праця 1915 року, в якій Пулюй обстоював право України на незалежність?",
+        options: [
+          "«Україна і її міжнародне політичне значення»",
+          "«Шлях до європейської науки»",
+          "«Слово про українську мову»",
+          "«Листи з Праги та Відня»"
+        ],
+        correct: 0,
+        explanation: "Праця називалася «Україна і її міжнародне політичне значення»."
+      }
+    ];
+
+    const quizList = document.getElementById("quiz-list");
+    const answeredCountEl = document.getElementById("answered-count");
+    const liveScoreEl = document.getElementById("live-score");
+    const progressBarEl = document.getElementById("quiz-progress-bar");
+    const finishBtn = document.getElementById("finish-btn");
+    const finishHint = document.getElementById("finish-hint");
+    const resultBox = document.getElementById("result-box");
+    const restartBtn = document.getElementById("restart-btn");
+
+    const letters = ["А", "Б", "В", "Г"];
+    let userAnswers = new Array(questions.length).fill(null);
+
+    function renderQuiz() {
+      quizList.innerHTML = "";
+      userAnswers = new Array(questions.length).fill(null);
+      updateHud();
+
+      questions.forEach((q, qIndex) => {
+        const card = document.createElement("article");
+        card.className = "q-card";
+        card.dataset.qIndex = qIndex;
+
+        const optionsHtml = q.options.map((opt, oIndex) => `
+          <button type="button" class="q-option" data-o-index="${oIndex}">
+            <span class="q-option-main">
+              <span class="option-letter">${letters[oIndex]}</span>
+              <span>${opt}</span>
+            </span>
+            <span class="fx-badge" aria-hidden="true"></span>
+          </button>
+        `).join("");
+
+        card.innerHTML = `
+          <div class="q-card-top">
+            <span class="tag">${q.level}</span>
+            <span class="q-num">Питання ${qIndex + 1} / ${questions.length}</span>
+          </div>
+          <h2 class="q-title">${q.question}</h2>
+          <div class="q-options">${optionsHtml}</div>
+          <div class="q-note hidden"></div>
+        `;
+
+        const buttons = card.querySelectorAll(".q-option");
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => handleAnswer(qIndex, Number(btn.dataset.oIndex), card));
+        });
+
+        quizList.appendChild(card);
+      });
+
+      resultBox.classList.add("hidden");
+    }
+
+    function handleAnswer(qIndex, selectedIndex, card) {
+      if (userAnswers[qIndex] !== null) return; // Уже відповіли на це питання
+
+      userAnswers[qIndex] = selectedIndex;
+      const q = questions[qIndex];
+      const buttons = card.querySelectorAll(".q-option");
+      const note = card.querySelector(".q-note");
+
+      buttons.forEach((btn) => (btn.disabled = true));
+
+      const chosenBtn = buttons[selectedIndex];
+      const rightBtn = buttons[q.correct];
+
+      if (selectedIndex === q.correct) {
+        chosenBtn.classList.add("is-correct", "fx-bolt");
+        chosenBtn.querySelector(".fx-badge").textContent = "⚡";
+        note.textContent = `⚡ Правильно! ${q.explanation}`;
+        note.className = "q-note note-good";
+      } else {
+        chosenBtn.classList.add("is-wrong", "fx-shake");
+        chosenBtn.querySelector(".fx-badge").textContent = "✕";
+
+        rightBtn.classList.add("is-correct", "fx-bolt");
+        rightBtn.querySelector(".fx-badge").textContent = "⚡";
+
+        note.textContent = `✕ Не зовсім. ${q.explanation}`;
+        note.className = "q-note note-bad";
+      }
+
+      updateHud();
+    }
+
+    function getScore() {
+      return questions.reduce((sum, q, i) => (userAnswers[i] === q.correct ? sum + 1 : sum), 0);
+    }
+
+    function updateHud() {
+      const answered = userAnswers.filter((v) => v !== null).length;
+      const score = getScore();
+
+      answeredCountEl.textContent = `${answered} / ${questions.length}`;
+      liveScoreEl.textContent = String(score);
+      progressBarEl.style.width = `${(answered / questions.length) * 100}%`;
+
+      finishBtn.textContent = `Завершити тест (${answered} / ${questions.length})`;
+      const allDone = answered === questions.length;
+      finishBtn.disabled = !allDone;
+      finishHint.textContent = allDone
+        ? "Усе готово! Тисни «Завершити тест», щоб побачити свій титул."
+        : `Залишилося відповісти ще на ${questions.length - answered} запитань.`;
+    }
+
+    finishBtn.addEventListener("click", () => {
+      const score = getScore();
+      const card = document.getElementById("achievement-card");
+      const icon = document.getElementById("achievement-icon");
+      const tier = document.getElementById("achievement-tier");
+      const title = document.getElementById("achievement-title");
+      const scoreEl = document.getElementById("result-score");
+      const desc = document.getElementById("achievement-desc");
+
+      scoreEl.textContent = `Правильних відповідей: ${score} з ${questions.length}`;
+      card.className = "achievement-card";
+
+      if (score <= 4) {
+        card.classList.add("tier-bronze");
+        icon.textContent = "⚡";
+        tier.textContent = "Титул · Рівень 1 (0–4 бали)";
+        title.textContent = "Стартовий розряд";
+        desc.textContent = "Перший імпульс є! Зазирни ще раз у картки біографії та спробуй вибити більше балів.";
+      } else if (score <= 8) {
+        card.classList.add("tier-silver");
+        icon.textContent = "🔬";
+        tier.textContent = "Титул · Рівень 2 (5–8 балів)";
+        title.textContent = "Лаборант Пулюя";
+        desc.textContent = "Впевнений результат! Більшість фактів уже в голові — ще трохи й буде максимум.";
+      } else {
+        card.classList.add("tier-gold");
+        icon.textContent = "🏆";
+        tier.textContent = "Титул · Рівень 3 (9–12 балів)";
+        title.textContent = "Академік X-променів";
+        desc.textContent = "Потужний рівень! Ти знаєш історію та деталі життя Івана Пулюя як справжній дослідник.";
+      }
+
+      resultBox.classList.remove("hidden");
+      resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    restartBtn.addEventListener("click", () => {
+      renderQuiz();
+      quizList.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    renderQuiz();
+  </script>
+    
+</body>
+</html>

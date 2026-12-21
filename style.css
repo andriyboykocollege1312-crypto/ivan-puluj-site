@@ -1,0 +1,1254 @@
+/* ===== Кольори ===== */
+:root {
+  --cream: #fff6e3;
+  --ink: #2b1b17;
+  --ink-soft: #6b5048;
+  --yellow: #ffd84d;
+  --orange: #ff9f45;
+  --coral: #ff6b57;
+  --pink: #ffb3d1;
+  --peach: #ffd2b0;
+  --white: #ffffff;
+
+  --border: 3px solid var(--ink);
+  --shadow: 5px 5px 0 var(--ink);
+
+  --font-head: "Unbounded", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, sans-serif;
+}
+/* ===== Базове ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a { color: inherit; }
+
+a:focus-visible {
+  outline: 3px dashed var(--coral);
+  outline-offset: 4px;
+}
+
+h1, h2 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+}
+
+mark {
+  background: linear-gradient(transparent 50%, var(--yellow) 50%);
+  color: inherit;
+  padding: 0 0.1em;
+}
+
+/* ===== Шапка ===== */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 1rem clamp(1.25rem, 5vw, 4rem);
+  border-bottom: var(--border);
+  background: var(--cream);
+}
+
+.logo {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  background: var(--yellow);
+  border: var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 1rem;
+  transform: rotate(-2deg);
+  transition: transform 0.2s;
+}
+
+.logo:hover { transform: rotate(2deg) scale(1.05); }
+
+.site-header nav,
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.site-header nav a,
+.site-footer nav a {
+  text-decoration: none;
+  padding: 0.35rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.site-header nav a:hover,
+.site-footer nav a:hover {
+  background: var(--peach);
+  border-color: var(--ink);
+}
+
+.site-header nav a[aria-current="page"] {
+  background: var(--pink);
+  border-color: var(--ink);
+}
+
+/* ===== Головний блок ===== */
+.hero {
+  display: grid;
+  grid-template-columns:  minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 5rem) clamp(1.25rem, 5vw, 4rem);
+}
+
+.years {
+  display: inline-block;
+  font-weight: 700;
+  background: var(--peach);
+  border: var(--border);
+  border-radius: 999px;
+  padding: 0.15rem 1rem;
+  margin: 0 0 1.25rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  letter-spacing: -0.03em;
+}
+
+.name-mark {
+  display: inline-block;
+  background: var(--pink);
+  border: var(--border);
+  border-radius: 0.2em;
+  padding: 0 0.15em;
+  box-shadow: var(--shadow);
+  transform: rotate(-2deg);
+}
+
+.lead {
+  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+  font-weight: 500;
+  color: var(--ink-soft);
+  margin: 1.75rem 0 2rem;
+}
+
+.button {
+  display: inline-block;
+  background: var(--coral);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.85rem 1.75rem;
+  border: var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.button:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.button:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+/* ===== Портрет і наліпки ===== */
+.portrait {
+  position: relative;
+  margin: 0;
+  justify-self: center;
+  width: min(100%, 32rem);
+  background: var(--white);
+  padding: 0.9rem 0.9rem 0;
+  border: var(--border);
+  border-radius: 1.75rem;
+  box-shadow: 10px 10px 0 var(--orange);
+  transform: rotate(2deg);
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center top;
+  border: var(--border);
+  border-radius: 1.1rem;
+  background: var(--peach);
+}
+
+
+.portrait figcaption {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.sticker {
+  position: absolute;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: var(--yellow);
+  border: var(--border);
+  border-radius: 999px;
+  padding: 0.25rem 0.9rem;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.s1 { top: -1rem; left: -1.5rem; transform: rotate(-8deg); }
+
+.s2 {
+  bottom: 2.5rem;
+  right: -1.5rem;
+  background: var(--pink);
+  transform: rotate(6deg);
+}
+
+/* ===== Бігучий рядок ===== */
+.marquee {
+  overflow: hidden;
+  background: var(--yellow);
+  border-top: var(--border);
+  border-bottom: var(--border);
+  transform: rotate(-1deg);
+  margin: 1rem -1rem;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: scroll 28s linear infinite;
+}
+
+.marquee-track span {
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: 1.1rem;
+  white-space: nowrap;
+  padding: 0.7rem 0;
+}
+
+@keyframes scroll {
+  to { transform: translateX(-50%); }
+}
+
+/* ===== Біографія ===== */
+.bio {
+  width: min(100% - 2.5rem, 62rem);
+  margin: 4rem auto;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--white);
+  border: var(--border);
+  border-radius: 1.75rem;
+  box-shadow: 8px 8px 0 var(--pink);
+}
+
+.bio p {
+  max-width: 66ch;
+  margin: 0 0 1.4rem;
+}
+
+.bio p:last-child { margin-bottom: 0; }
+
+.bio .intro {
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+/* ===== Посилання на інші сторінки ===== */
+.pages {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 1rem clamp(1.25rem, 5vw, 4rem) 5rem;
+}
+
+.pages h2 {
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  margin-bottom: 2rem;
+}
+
+.pages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.5rem;
+}
+
+.page-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.5rem;
+  border: var(--border);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.page-link:nth-child(1) { background: var(--yellow); }
+.page-link:nth-child(2) { background: var(--pink); }
+.page-link:nth-child(3) { background: var(--peach); }
+
+.page-link strong {
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+}
+
+.page-link span { line-height: 1.5; }
+
+.page-link:hover { transform: rotate(-2deg) translateY(-4px); }
+.page-link:nth-child(2):hover { transform: rotate(2deg) translateY(-4px); }
+
+/* ===== Підвал ===== */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 2rem clamp(1.25rem, 5vw, 4rem);
+  background: var(--orange);
+  border-top: var(--border);
+  font-weight: 500;
+}
+
+.site-footer p { margin: 0; }
+
+/* ===== Мобільні ===== */
+@media (max-width: 52rem) {
+  .hero { grid-template-columns: 1fr; gap: 2.5rem; }
+  .portrait { order: -1; width: min(100%, 19rem); }
+  .sticker { font-size: 0.8rem; padding: 0.2rem 0.7rem; }
+  .s1 { top: -0.75rem; left: 0.25rem; }
+  .s2 { bottom: 2rem; right: 0.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track { animation: none; }
+  .logo, .button, .page-link { transition: none; }
+}
+
+/* ===== Банер і сітка сторінки відкриттів ===== */
+.page-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: 2.5rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: clamp(2.25rem, 6vw, 4rem) clamp(1.25rem, 5vw, 4rem) 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+.button-secondary { background: var(--yellow); }
+
+.button-small {
+  padding: 0.55rem 1.15rem;
+  font-size: 0.95rem;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.page-portrait { width: min(100%, 22rem); }
+
+/* Слоти під зображення (коли вставиш <img>, просто заміни вміст .img-slot) */
+.img-slot {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 14rem;
+  padding: 1.25rem;
+  text-align: center;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--cream),
+    var(--cream) 12px,
+    var(--peach) 12px,
+    var(--peach) 24px
+  );
+  color: var(--ink);
+  font-family: var(--font-head);
+  font-size: 0.9rem;
+}
+
+.page-portrait .img-slot {
+  aspect-ratio: 1 / 1;
+  border: var(--border);
+  border-radius: 1.1rem;
+}
+
+/* Хронологія */
+.timeline-section,
+.inventions-section {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 2rem clamp(1.25rem, 5vw, 4rem);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.badge {
+  background: var(--peach);
+  border: var(--border);
+  border-radius: 999px;
+  padding: 0.25rem 0.9rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.timeline-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(16rem, 1fr);
+  gap: 1.25rem;
+  overflow-x: auto;
+  padding: 0.5rem 0.25rem 1.25rem;
+  scroll-snap-type: x mandatory;
+}
+
+.timeline-card {
+  scroll-snap-align: start;
+  background: var(--white);
+  border: var(--border);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.timeline-year {
+  display: inline-block;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 0.6rem;
+}
+
+.timeline-card h3 {
+  font-family: var(--font-head);
+  font-size: 1rem;
+  margin: 0 0 0.4rem;
+}
+
+.timeline-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* Головні 2 блоки */
+.inventions-section h2 {
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  margin-bottom: 1.5rem;
+}
+
+.invention-card {
+  background: var(--white);
+  border: var(--border);
+  border-radius: 1.75rem;
+  padding: 1.5rem;
+  box-shadow: 8px 8px 0 var(--peach);
+}
+
+.featured-card {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  gap: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.invention-media {
+  border: var(--border);
+  border-radius: 1.15rem;
+  overflow: hidden;
+  min-height: 15rem;
+}
+
+.invention-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.15rem 0.75rem;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.tag-main { background: var(--pink); }
+
+.invention-body h3 {
+  font-family: var(--font-head);
+  font-size: 1.35rem;
+  margin: 0.65rem 0 0.6rem;
+}
+
+.modern-impact {
+  margin-top: 1rem;
+  padding: 0.95rem 1.1rem;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-left: 8px solid var(--coral);
+  border-radius: 0.9rem;
+}
+
+.modern-impact h4 {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-head);
+  font-size: 0.92rem;
+}
+
+.modern-impact p { margin: 0; }
+
+.mini-fact {
+  margin-top: 0.85rem;
+  padding: 0.75rem 0.95rem;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 0.85rem;
+  font-size: 0.95rem;
+}
+
+.card-footer-action {
+  margin-top: 1.15rem;
+}
+
+/* 2 стовпчики для решти 6 блоків */
+.inventions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.compact-card {
+  display: flex;
+  flex-direction: column;
+  box-shadow: 6px 6px 0 var(--pink);
+}
+
+.compact-card .invention-media {
+  min-height: 12.5rem;
+  margin-bottom: 1rem;
+}
+
+.compact-card .invention-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.compact-card .card-footer-action {
+  margin-top: auto;
+  padding-top: 1.15rem;
+}
+
+/* Факти між головними блоками */
+.fact-box {
+  background: var(--yellow);
+  border: var(--border);
+  border-radius: 1.25rem;
+  padding: 1.15rem 1.5rem;
+  box-shadow: 5px 5px 0 var(--ink);
+  margin: 0 0 1.75rem;
+  transform: rotate(-0.7deg);
+}
+
+.fact-box:nth-of-type(even) {
+  background: var(--pink);
+  transform: rotate(0.7deg);
+}
+
+.fact-label {
+  display: inline-block;
+  font-family: var(--font-head);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.fact-box p { margin: 0; font-weight: 500; }
+
+@media (max-width: 58rem) {
+  .page-hero,
+  .featured-card,
+  .inventions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-portrait {
+    order: -1;
+    justify-self: center;
+  }
+}
+
+/* === СТОРІНКА ОСОБИСТОГО ЖИТТЯ (life.html) === */
+.life-card {
+  background: #fff;
+  border: 3px solid #111;
+  box-shadow: 6px 6px 0 #111;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.life-media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  padding: 1.25rem;
+  background: #f4f1ea;
+  border-bottom: 3px solid #111;
+}
+
+.media-box {
+  margin: 0;
+  border: 3px solid #111;
+  background: #fff;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+
+.media-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.life-body {
+  padding: 1.5rem;
+}
+
+.life-body h2 {
+  margin: 0.6rem 0 1rem;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.fun-fact {
+  margin-top: 1.25rem;
+  padding: 1rem 1.2rem;
+  background: #ffe066;
+  border: 3px solid #111;
+  box-shadow: 4px 4px 0 #111;
+}
+
+/* 6 карток дітей */
+.children-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.child-card {
+  background: #f9f7f2;
+  border: 3px solid #111;
+  box-shadow: 4px 4px 0 #111;
+  padding: 1rem;
+}
+
+.child-card h3 {
+  margin: 0 0 0.4rem;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* 2 стовпчики в Блоці 3 */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.col-box {
+  background: #f9f7f2;
+  border: 3px solid #111;
+  padding: 1rem;
+}
+
+.col-box h3 {
+  margin-top: 0;
+}
+
+/* Блок 6: інтерактивні картки */
+.facts-section {
+  margin: 2.5rem 0;
+}
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.fact-card {
+  background: #fff;
+  border: 3px solid #111;
+  box-shadow: 5px 5px 0 #111;
+  overflow: hidden;
+}
+
+.fact-card summary {
+  padding: 1rem 1.25rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  background: #a5d8ff;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fact-card summary::after {
+  content: "+";
+  font-size: 1.4rem;
+}
+
+.fact-card[open] summary {
+  border-bottom: 3px solid #111;
+}
+
+.fact-card[open] summary::after {
+  content: "−";
+}
+
+.fact-content {
+  padding: 1rem 1.25rem;
+}
+
+.fact-content img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border: 3px solid #111;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.bottom-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2rem 0 3rem;
+}
+
+@media (max-width: 768px) {
+  .life-media-grid,
+  .two-col,
+  .facts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === НЕО-БРУТАЛІСТИЧНІ АКЦЕНТИ ДЛЯ life.html === */
+.page-hero {
+  background: #fffdf7;
+  border: 3px solid #111;
+  box-shadow: 8px 8px 0 #111;
+  border-radius: 24px;
+  padding: 2rem;
+  margin: 1.5rem 0 2.25rem;
+}
+
+.page-hero h1 {
+  margin: 0.9rem 0 0.75rem;
+  line-height: 1.15;
+}
+
+.hero-sticker {
+  display: inline-block;
+  background: #f59ec9;
+  border: 3px solid #111;
+  border-radius: 18px;
+  padding: 0.05em 0.45em;
+  box-shadow: 5px 5px 0 #111;
+  transform: rotate(-1.5deg);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.35rem;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1.45rem;
+  border-radius: 999px;
+  border: 3px solid #111;
+  box-shadow: 4px 4px 0 #111;
+  color: #111;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.pill-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #111;
+}
+
+.pill-red {
+  background: #ff6b5b;
+}
+
+.pill-yellow {
+  background: #f7d046;
+}
+
+/* Підсилюємо рамки в картках life.html, щоб не зливалися з фоном */
+.life-card {
+  border-radius: 20px;
+  box-shadow: 8px 8px 0 #111;
+}
+
+.life-body p {
+  background: #fffdf7;
+  border: 2px solid #111;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  box-shadow: 3px 3px 0 #111;
+}
+/* === КРАСИВІ КНОПКИ ВНИЗУ (life.html) === */
+.bottom-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 2.25rem 0 3.25rem;
+}
+
+.bottom-nav .pill-btn {
+  padding: 0.8rem 1.6rem;
+  font-size: 1rem;
+}
+
+.bottom-nav .pill-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #111;
+}
+
+/* === ІНТЕРАКТИВНИЙ ТЕСТ (quiz.html) === */
+.hidden {
+  display: none !important;
+}
+
+.quiz-hud {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem 1rem;
+  background: #fffdf7;
+  border: 3px solid #111;
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 #111;
+  padding: 1.1rem 1.35rem;
+  margin-bottom: 1.75rem;
+}
+
+.hud-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.quiz-hud .progress-track {
+  grid-column: 1 / -1;
+  height: 14px;
+  background: #f4f1ea;
+  border: 3px solid #111;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #f7d046;
+  transition: width 0.25s ease;
+}
+
+.quiz-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.q-card {
+  background: #fffdf7;
+  border: 3px solid #111;
+  border-radius: 22px;
+  box-shadow: 7px 7px 0 #111;
+  padding: 1.5rem;
+}
+
+.q-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.q-num {
+  font-weight: 700;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.q-title {
+  margin: 0 0 1.1rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.25rem;
+}
+
+.q-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.q-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  text-align: left;
+  background: #fff;
+  border: 3px solid #111;
+  border-radius: 15px;
+  box-shadow: 4px 4px 0 #111;
+  padding: 0.85rem 1rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: #111;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.q-option:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #111;
+  background: #fff3bf;
+}
+
+.q-option:disabled {
+  cursor: default;
+}
+
+.q-option-main {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.option-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+}
+
+.fx-badge {
+  font-size: 1.35rem;
+  line-height: 1;
+  min-width: 24px;
+  text-align: center;
+}
+
+/* Правильна відповідь + блискавка */
+.q-option.is-correct {
+  background: #8ce99a;
+  box-shadow: 5px 5px 0 #111;
+}
+
+.q-option.fx-bolt .fx-badge {
+  animation: boltFlash 0.65s ease-out;
+}
+
+/* Неправильна відповідь + хрестик і трусіння червоним */
+.q-option.is-wrong {
+  background: #ff6b6b;
+  color: #111;
+  box-shadow: 5px 5px 0 #111;
+}
+
+.q-option.fx-shake {
+  animation: shakeRed 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.q-option.fx-shake .fx-badge {
+  animation: popCross 0.35s ease-out;
+}
+
+.q-note {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border: 3px solid #111;
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 #111;
+  font-weight: 500;
+}
+
+.note-good {
+  background: #d3f9d8;
+}
+
+.note-bad {
+  background: #ffe3e3;
+}
+
+/* Кнопка завершення */
+.finish-wrap {
+  text-align: center;
+  margin: 2.25rem 0 2.75rem;
+}
+
+.finish-btn {
+  font-size: 1.05rem;
+  padding: 0.95rem 2rem;
+}
+
+.finish-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: 3px 3px 0 #111;
+}
+
+.finish-hint {
+  margin-top: 0.75rem;
+  font-weight: 500;
+}
+
+/* Фінальна ачівка */
+.result-box {
+  text-align: center;
+  margin: 1.5rem 0 3.5rem;
+}
+
+.achievement-card {
+  max-width: 580px;
+  margin: 0 auto 1.5rem;
+  padding: 2.25rem 1.75rem;
+  border: 4px solid #111;
+  border-radius: 26px;
+  box-shadow: 10px 10px 0 #111;
+  animation: popIn 0.45s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+
+.achievement-icon {
+  font-size: 4rem;
+  display: inline-block;
+  margin-bottom: 0.6rem;
+}
+
+.achievement-card h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2rem;
+  margin: 0.7rem 0 0.35rem;
+}
+
+.result-score {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.achievement-desc {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.tier-bronze {
+  background: #ffe066;
+}
+.tier-bronze .achievement-icon {
+  animation: wobble 1.6s ease-in-out infinite;
+}
+
+.tier-silver {
+  background: #a5d8ff;
+}
+.tier-silver .achievement-icon {
+  animation: pulseIcon 1.4s ease-in-out infinite;
+}
+
+.tier-gold {
+  background: linear-gradient(135deg, #ffd43b, #ff9ec9, #ffd43b);
+  animation: popIn 0.5s cubic-bezier(0.2, 1.3, 0.4, 1), glowShadow 2s ease-in-out infinite;
+}
+.tier-gold .achievement-icon {
+  animation: bounceTrophy 1s ease-in-out infinite;
+}
+
+.result-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Анімації */
+@keyframes shakeRed {
+  0%, 100% { transform: translateX(0); box-shadow: 5px 5px 0 #ff2e2e; }
+  20% { transform: translateX(-8px) rotate(-1deg); box-shadow: 5px 5px 0 #ff2e2e; }
+  40% { transform: translateX(8px) rotate(1deg); box-shadow: 5px 5px 0 #ff2e2e; }
+  60% { transform: translateX(-6px); box-shadow: 5px 5px 0 #ff2e2e; }
+  80% { transform: translateX(6px); box-shadow: 5px 5px 0 #ff2e2e; }
+}
+
+@keyframes boltFlash {
+  0% { transform: scale(0.4) rotate(-25deg); filter: drop-shadow(0 0 0 #ffe066); }
+  50% { transform: scale(1.45) rotate(12deg); filter: drop-shadow(0 0 10px #ffe066); }
+  100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 0 transparent); }
+}
+
+@keyframes popCross {
+  0% { transform: scale(0.3) rotate(-30deg); }
+  70% { transform: scale(1.3) rotate(10deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes popIn {
+  from { transform: scale(0.82); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes pulseIcon {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+@keyframes bounceTrophy {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+@keyframes glowShadow {
+  0%, 100% { box-shadow: 10px 10px 0 #111; }
+  50% { box-shadow: 12px 12px 0 #ff6b5b; }
+}
+
+@media (max-width: 768px) {
+  .quiz-hud,
+  .q-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-inline: 1rem;
+  }
+
+  .quiz-hud,
+  .q-options {
+    grid-template-columns: 1fr;
+  }
+
+  .q-card {
+    padding: 1.1rem;
+    box-shadow: 5px 5px 0 #111;
+  }
+
+  .q-title {
+    font-size: 1.1rem;
+  }
+
+  .q-option {
+    padding: 0.85rem 0.95rem;
+    font-size: 0.95rem;
+  }
+
+  .achievement-card {
+    padding: 1.5rem 1.15rem;
+    box-shadow: 6px 6px 0 #111;
+  }
+
+  .achievement-card h2 {
+    font-size: 1.55rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-nav {
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .pill-btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+/* === ФІКС КАДРУВАННЯ ПОРТРЕТА ОЛЕКСАНДРА === */
+img[alt*="Олександр"],
+img[alt*="олександр"] {
+  object-fit: cover !important;
+  object-position: 50% 5% !important;
+}
